@@ -56,8 +56,8 @@ export function stageShot(name, game) {
     }
     return null;
   }
-  // play: four told words, then the fifth picked in the tray, ready to tell.
-  playTurns(game, 4);
+  // play: three told words, then the fourth picked in the tray, ready to tell.
+  playTurns(game, 3);
   const move = plannedMove(game);
   if (move) game.picked = move.picked;
   return null;
