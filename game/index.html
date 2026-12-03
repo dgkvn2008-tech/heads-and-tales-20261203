@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heads &amp; Tales: a word game of two-faced coins</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="Heads and Tales">
+  <header class="bar">
+    <div class="logo"><span class="logo-coin">H</span><div><h1>Heads <em>&amp;</em> Tales</h1><p>every letter has another side</p></div></div>
+    <div class="turns" aria-label="Turns"><span class="label">Turn</span><span id="turn-count"></span><ol id="pips"></ol></div>
+    <div class="scores">
+      <div class="score you"><span class="label">Your tale</span><b id="score">0</b></div>
+      <div class="score teller"><span class="label">Teller to beat</span><b id="teller">0</b><span class="pace" id="pace"></span></div>
+    </div>
+  </header>
+
+  <aside class="tale panel">
+    <h2>Your tale</h2>
+    <ol id="tale-list"></ol>
+    <p class="purse-name" id="purse-name"></p>
+  </aside>
+
+  <section class="table">
+    <div class="tray" id="tray" aria-live="polite"></div>
+    <p class="judge" id="judge"></p>
+    <div class="purse" id="purse"></div>
+    <div class="preview"><span class="label">After this word your purse reads</span><div id="preview"></div></div>
+    <div class="actions">
+      <button id="play-btn" class="primary">Tell word <kbd>Enter</kbd></button>
+      <button id="flip-btn">Flip only <kbd>Shift+Enter</kbd></button>
+      <button id="clear-btn">Clear <kbd>Esc</kbd></button>
+    </div>
+    <p class="message" id="message" role="status"></p>
+  </section>
+
+  <aside class="rules panel" id="rules">
+    <h2>How to play</h2>
+    <ol>
+      <li>Every coin is <b>two-faced</b>: a <span class="gold">gold vowel</span> on one side, a <span class="silver">silver consonant</span> on the other. The small letter at its top is its hidden side.</li>
+      <li>Spell a word (3+ letters) from the faces up. The coins you <b>spend flip over</b>, so this word deals your next letters.</li>
+      <li>Score = letter values x (length - 2). Long words pay big.</li>
+      <li><b>Turnaround +15</b>: spend every coin your last word flipped (marked <span class="fresh-dot"></span>).</li>
+      <li>10 turns. Beat the <b>Teller</b>, who plays the same purse but never plans ahead.</li>
+    </ol>
+    <h3>Controls</h3>
+    <p>Type letters or click coins &middot; <kbd>Backspace</kbd> undo &middot; <kbd>Enter</kbd> tell &middot; <kbd>Shift+Enter</kbd> flip without a word &middot; <kbd>?</kbd> help</p>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+</main>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
